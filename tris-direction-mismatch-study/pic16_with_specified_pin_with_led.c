@@ -69,8 +69,7 @@ void delay()
 
 int main()
 {
-    TRISC = 0x0F;                    // Binary: 0000 1111 
- // but in tris 0 --> output and 1 means input, Therefore it becomes 1111 0000 , and now 
+    TRISC = 0x0D;                    // RC1 output; RC0, RC2 and RC3 inputs
     PORTC = 0x00;     // Initially all LOW
 
     while(1)

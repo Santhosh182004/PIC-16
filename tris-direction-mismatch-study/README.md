@@ -2,7 +2,7 @@
 
 [Repository index](../README.md)
 
-Alternates the PORTC latch between 0x02 and zero. TRISC is 0x0F, so RC1 remains configured as an input and cannot drive the intended LED.
+The LED is on RC1. The original 0x0F made RC1 an input. Clearing only TRISC bit 1 (0x0D) lets the existing PORTC writes drive the LED.
 
 ## Firmware and circuit
 
@@ -16,4 +16,4 @@ I/O references in the selected source include `PORTC`, `TRISC`.
 
 ## Reproducing the exercise
 
-Open [pic_led_wiht_Specidic_bit_in_trisc_port.mcp](pic_led_wiht_Specidic_bit_in_trisc_port.mcp) and inspect the selected translation unit, [pic16_with_specified_pin_with_led.c](pic16_with_specified_pin_with_led.c). Resolve the limitation described above in a working copy before relying on a build or output. Build the HEX locally, open the linked Proteus circuit and select the rebuilt HEX in the MCU’s Program File field. The behaviour described above comes from source inspection. This review did not rerun the circuit or test a physical board.
+Open [pic_led_wiht_Specidic_bit_in_trisc_port.mcp](pic_led_wiht_Specidic_bit_in_trisc_port.mcp) and inspect the selected translation unit, [pic16_with_specified_pin_with_led.c](pic16_with_specified_pin_with_led.c). Build the HEX locally, open the linked Proteus circuit and select the rebuilt HEX in the MCU’s Program File field. The behaviour described above comes from source inspection. This review did not rerun the circuit or test a physical board.
